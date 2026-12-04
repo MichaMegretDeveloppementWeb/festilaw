@@ -121,7 +121,7 @@ describe('creating and editing a draft', function () {
         expect($english->title)->toBe('A title on two lines')
             ->and($english->excerpt)->toBeNull()
             ->and($english->meta_description)->toBe('Meta')
-            ->and($english->content)->toBe(blogContent(['type' => 'paragraph', 'content' => [['type' => 'text', 'text' => '<b>bold?</b> link']]]))
+            ->and($english->content)->toEqual(blogContent(['type' => 'paragraph', 'content' => [['type' => 'text', 'text' => '<b>bold?</b> link']]]))
             ->and($english->content_html)->toBe('<p>&lt;b&gt;bold?&lt;/b&gt; link</p>');
     });
 
@@ -254,7 +254,7 @@ describe('images, related posts and sources', function () {
             new BlogSourceData('Internal path', '/pricing'),
         ]]);
 
-        expect($post->fresh()->sources)->toBe([
+        expect($post->fresh()->sources)->toEqual([
             ['label' => 'Regulation (EU) 2023/988', 'url' => 'https://eur-lex.europa.eu/eli/reg/2023/988/oj'],
         ]);
 

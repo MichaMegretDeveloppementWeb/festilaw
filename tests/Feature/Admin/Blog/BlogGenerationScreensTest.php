@@ -29,9 +29,9 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Mail;
-use Illuminate\Support\Facades\Schema;
 use Livewire\Livewire;
 use Tests\Support\BlogAi;
+use Tests\Support\UnavailableTable;
 
 use function Pest\Laravel\actingAs;
 use function Pest\Laravel\get;
@@ -261,8 +261,8 @@ it('offers to resume a stopped generation from the history, and to relaunch a fa
 it('shows a load failure instead of the overview when the data cannot be read', function () {
     Log::spy();
 
-    // Panne simulee : la table des generations disparait (la transaction du test la restaure).
-    Schema::rename('blog_generations', 'blog_generations_unavailable');
+    // Panne simulee : les requetes sur la table des generations echouent (Tests\Support\UnavailableTable).
+    UnavailableTable::make('blog_generations');
 
     Livewire::test(GenerationDashboard::class)
         ->assertSee('Le chargement de la génération par IA a échoué.')
@@ -270,7 +270,7 @@ it('shows a load failure instead of the overview when the data cannot be read', 
 
     Log::shouldHaveReceived('error')->withArgs(fn (string $message): bool => str_contains($message, 'admin blog generation overview'));
 
-    Schema::rename('blog_generations_unavailable', 'blog_generations');
+    UnavailableTable::restore();
 });
 
 it('loads the overview in 8 queries, plus 1 for the activity tile, whatever the number of generations', function () {
@@ -541,7 +541,7 @@ it('queues a generation with its topic, its instructions and its own images, the
         ->and($generation->instructions)->toBe('Short, for beginners.')
         ->and($generation->requested_by)->toBe($user->id)
         // Les images sont celles de cette generation, pas celles des reglages ; la longueur, celle des reglages.
-        ->and($generation->payload)->toBe(['images' => ['mode' => 'generated', 'max' => 2], 'effort' => 'medium', 'models' => config('blog.ai.defaults.models'), 'length' => ['words' => 1_000]])
+        ->and($generation->payload)->toEqual(['images' => ['mode' => 'generated', 'max' => 2], 'effort' => 'medium', 'models' => config('blog.ai.defaults.models'), 'length' => ['words' => 1_000]])
         ->and(session('toast-success'))->toBe('Génération lancée.');
 });
 
@@ -735,13 +735,13 @@ it('says so when the history is empty, in a single query', function () {
 
 it('shows a load failure instead of the history when the data cannot be read', function () {
     Log::spy();
-    Schema::rename('blog_generations', 'blog_generations_unavailable');
+    UnavailableTable::make('blog_generations');
 
     Livewire::test(GenerationHistory::class)->assertSee('Le chargement de l\'historique a échoué.');
 
     Log::shouldHaveReceived('error')->withArgs(fn (string $message): bool => str_contains($message, 'admin blog generation history'));
 
-    Schema::rename('blog_generations_unavailable', 'blog_generations');
+    UnavailableTable::restore();
 });
 
 // --- Page d'une generation ------------------------------------------------------------------------
@@ -1224,14 +1224,14 @@ it('shows the attention points of a generated draft in its editor too, since the
 it('does not open an empty launch window when the settings cannot be read, and says so', function () {
     // Audit du 23/11 : la fenetre ne s'ouvrait pas, sans un mot.
     Log::spy();
-    Schema::rename('blog_generations', 'blog_generations_unavailable');
+    UnavailableTable::make('blog_generations');
 
     $launcher = Livewire::test(GenerationLauncher::class)->call('prepare')
         ->assertReturned(false)
         ->assertDispatched('ui-toast', type: 'error')
         ->assertSet('imageMode', '');
 
-    Schema::rename('blog_generations_unavailable', 'blog_generations');
+    UnavailableTable::restore();
     Log::shouldHaveReceived('error')->withArgs(fn (string $message): bool => $message === 'Unexpected error in Admin prepare blog generation launcher.');
 
     $launcher->call('prepare')->assertReturned(true)->assertSet('imageMode', 'stock');
@@ -1240,12 +1240,12 @@ it('does not open an empty launch window when the settings cannot be read, and s
 it('shows a load failure instead of the settings when they cannot be read', function () {
     // Audit du 23/11 : une erreur a l'ouverture donnait une page 500.
     Log::spy();
-    Schema::rename('blog_generations', 'blog_generations_unavailable');
+    UnavailableTable::make('blog_generations');
 
     Livewire::test(GenerationSettings::class)
         ->assertSee('Le chargement des réglages a échoué.')
         ->assertDontSeeHtml('id="generation-settings-form"');
 
-    Schema::rename('blog_generations_unavailable', 'blog_generations');
+    UnavailableTable::restore();
     Log::shouldHaveReceived('error')->withArgs(fn (string $message): bool => $message === 'Unexpected error while loading the blog generation settings.');
 });

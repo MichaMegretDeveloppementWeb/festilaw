@@ -4,8 +4,8 @@ use App\Actions\Blog\Post\UnpublishBlogPostAction;
 use Carbon\CarbonImmutable;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Log;
-use Illuminate\Support\Facades\Schema;
 use Tests\Support\BlogContent;
+use Tests\Support\UnavailableTable;
 
 use function Pest\Laravel\get;
 
@@ -76,8 +76,8 @@ it('still serves the site, without the blog link nor the home block, when the bl
     BlogContent::published('guide');
     Log::spy();
 
-    // Panne simulee : la table des articles disparait (la transaction du test la restaure).
-    Schema::rename('blog_posts', 'blog_posts_unavailable');
+    // Panne simulee : les requetes sur la table des articles echouent (Tests\Support\UnavailableTable).
+    UnavailableTable::make('blog_posts');
 
     get('/')->assertOk()
         ->assertSee('Your GPSR', false)
@@ -101,7 +101,7 @@ it('still serves the site, without the blog link nor the home block, when the bl
     Log::shouldHaveReceived('error')->withArgs(fn (string $message): bool => str_contains($message, 'Blog sitemap entries failed'));
     Log::shouldHaveReceived('error')->withArgs(fn (string $message): bool => str_contains($message, 'Blog sitemap file failed'));
 
-    Schema::rename('blog_posts_unavailable', 'blog_posts');
+    UnavailableTable::restore();
 });
 
 it('takes an unpublished post off the blog, its category and the home page, in the three languages', function () {

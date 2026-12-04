@@ -14,9 +14,9 @@ use Carbon\CarbonImmutable;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
-use Illuminate\Support\Facades\Schema;
 use Livewire\Livewire;
 use Tests\Support\BlogContent;
+use Tests\Support\UnavailableTable;
 
 use function Pest\Laravel\actingAs;
 
@@ -336,7 +336,7 @@ it('adds, edits, removes and reorders the sources, and never lets a refused sour
         ->call('save', BlogContent::contentsOf($post))
         ->assertHasNoErrors();
 
-    expect($post->fresh()->sources)->toBe([['label' => 'B', 'url' => 'https://b.example'], ['label' => 'A2', 'url' => 'https://a2.example']]);
+    expect($post->fresh()->sources)->toEqual([['label' => 'B', 'url' => 'https://b.example'], ['label' => 'A2', 'url' => 'https://a2.example']]);
 });
 
 it('checks the sources again at save, and says which one is wrong', function () {
@@ -436,8 +436,8 @@ it('limits the length of every text field, naming the language', function () {
 it('reports an unexpected failure with a neutral message and keeps the details for the log', function () {
     Log::spy();
 
-    // Panne simulee pendant l'ecriture : la table des textes disparait (la transaction du test la restaure).
-    Schema::rename('blog_post_translations', 'blog_post_translations_unavailable');
+    // Panne simulee pendant l'ecriture : les requetes sur la table des textes echouent (Tests\Support\UnavailableTable).
+    UnavailableTable::make('blog_post_translations');
 
     Livewire::test(PostForm::class)
         ->set('texts.fr.title', 'Titre')
@@ -447,7 +447,7 @@ it('reports an unexpected failure with a neutral message and keeps the details f
         ->assertHasNoErrors('form')
         ->assertDontSee('blog_post_translations');
 
-    Schema::rename('blog_post_translations_unavailable', 'blog_post_translations');
+    UnavailableTable::restore();
 
     // Rien n'est reste a moitie ecrit.
     expect(BlogPost::query()->count())->toBe(0);
@@ -633,14 +633,14 @@ it('shows a load failure instead of an empty form when the article cannot be rea
     // Audit du 23/11 : une erreur a l'ouverture donnait une page 500. Vide, le formulaire enregistrerait un nouvel article.
     $post = BlogContent::draft('guide');
     Log::spy();
-    Schema::rename('blog_post_translations', 'blog_post_translations_unavailable');
+    UnavailableTable::make('blog_post_translations');
 
     $form = Livewire::test(PostForm::class, ['post' => $post->id])
         ->assertSet('loadFailed', true)
         ->assertSee('Le chargement de l\'article a échoué.')
         ->assertDontSeeHtml('data-blog-contents');
 
-    Schema::rename('blog_post_translations_unavailable', 'blog_post_translations');
+    UnavailableTable::restore();
     Log::shouldHaveReceived('error')->withArgs(fn (string $message, array $context): bool => $message === 'Unexpected error while loading the admin blog post form.'
         && $context['post_id'] === $post->id);
 

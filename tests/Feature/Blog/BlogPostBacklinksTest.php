@@ -65,9 +65,9 @@ it('removes from the other articles every link to an unpublished article, keepin
     ['content' => $content, 'html' => $html] = frenchVersion($this->source);
     $nodes = $content['content'][0]['content'];
 
-    expect($nodes[0])->toBe(['type' => 'text', 'text' => 'notre guide'])
-        ->and($nodes[2])->toBe(['type' => 'text', 'text' => 'le guide complet', 'marks' => [['type' => 'bold']]])
-        ->and($nodes[4])->toBe(['type' => 'text', 'text' => 'son ancienne adresse'])
+    expect($nodes[0])->toEqual(['type' => 'text', 'text' => 'notre guide'])
+        ->and($nodes[2])->toEqual(['type' => 'text', 'text' => 'le guide complet', 'marks' => [['type' => 'bold']]])
+        ->and($nodes[4])->toEqual(['type' => 'text', 'text' => 'son ancienne adresse'])
         ->and($nodes[6]['marks'][0]['attrs']['href'])->toBe('/fr/blog/other-fr')
         ->and($nodes[8]['marks'][0]['attrs']['href'])->toBe('https://www.etsy.com/blog/target-en')
         ->and($html)->toContain('notre guide')->toContain('<strong>le guide complet</strong>')

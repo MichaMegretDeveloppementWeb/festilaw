@@ -10,9 +10,9 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Mail;
-use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\Sleep;
 use Tests\Support\FakeGenerationPipeline;
+use Tests\Support\UnavailableTable;
 
 /*
  | Worker des generations : la commande que le planificateur relance chaque minute. Elle reste a l'ecoute
@@ -105,8 +105,8 @@ it('does not start anything while the site is in maintenance', function () {
 it('reports a failing pass instead of dying, and says so with its exit code', function () {
     Log::spy();
 
-    // Panne simulee : la table des generations disparait (la transaction du test la restaure).
-    Schema::rename('blog_generations', 'blog_generations_unavailable');
+    // Panne simulee : les requetes sur la table des generations echouent (Tests\Support\UnavailableTable).
+    UnavailableTable::make('blog_generations');
 
     $this->artisan('festilaw:blog-generation-worker', ['--once' => true])
         ->expectsOutputToContain('0 working pass(es), 1 failed pass(es)')
@@ -114,7 +114,7 @@ it('reports a failing pass instead of dying, and says so with its exit code', fu
 
     Log::shouldHaveReceived('error')->withArgs(fn (string $message): bool => str_contains($message, 'Blog generation worker pass failed'));
 
-    Schema::rename('blog_generations_unavailable', 'blog_generations');
+    UnavailableTable::restore();
 });
 
 it('hands a long generation over to the next worker instead of living on', function () {
@@ -194,12 +194,12 @@ it('stops a worker after a failed pass, leaving the next minute to the next work
     // Controle du 20/11 : une panne qui dure ecrivait une trace complete toutes les deux secondes. Sans --once, le
     // worker continuerait jusqu'a son inactivite ; il s'arrete au premier passage en echec.
     Log::spy();
-    Schema::rename('blog_generations', 'blog_generations_unavailable');
+    UnavailableTable::make('blog_generations');
 
     $this->artisan('festilaw:blog-generation-worker')
         ->expectsOutputToContain('0 working pass(es), 1 failed pass(es)')
         ->assertFailed();
 
     Log::shouldHaveReceived('error')->once()->with('Blog generation worker pass failed; the generation will be retried.', Mockery::any());
-    Schema::rename('blog_generations_unavailable', 'blog_generations');
+    UnavailableTable::restore();
 });

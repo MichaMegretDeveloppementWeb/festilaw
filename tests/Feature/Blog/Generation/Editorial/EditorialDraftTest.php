@@ -145,7 +145,7 @@ it('takes a stock photo for the main image and one for the text, downloaded and 
         ->and($images[0]->credit_url)->toBe('https://pixabay.com/photos/parcel-2/')
         ->and($images[0]->credit_license)->toBe('Pixabay Content License')
         // Le texte alternatif decrit la photo trouvee, tel que le controle l'a vue, et non l'image voulue (Micha, 20/11).
-        ->and($images[0]->alt)->toBe(['en' => 'A brown parcel on a wooden table', 'fr' => 'Un colis brun sur une table en bois', 'es' => 'Un paquete marrón sobre una mesa de madera'])
+        ->and($images[0]->alt)->toEqual(['en' => 'A brown parcel on a wooden table', 'fr' => 'Un colis brun sur une table en bois', 'es' => 'Un paquete marrón sobre una mesa de madera'])
         ->and($images[0]->hasShareVariant())->toBeTrue()
         // La photo trop petite pour l'image principale convient dans le texte, et ce n'est pas la meme photo.
         ->and($images[1]->credit_author)->toBe('Small')

@@ -10,9 +10,9 @@ use Carbon\CarbonImmutable;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
-use Illuminate\Support\Facades\Schema;
 use Livewire\Livewire;
 use Tests\Support\BlogContent;
+use Tests\Support\UnavailableTable;
 
 use function Pest\Laravel\actingAs;
 
@@ -267,7 +267,7 @@ it('loads the list in 6 queries whatever the number of articles', function () {
 
 it('shows a message in place of the list when it cannot be loaded', function () {
     Log::spy();
-    Schema::rename('blog_posts', 'blog_posts_unavailable');
+    UnavailableTable::make('blog_posts');
 
     Livewire::test(PostList::class)
         ->assertOk()
@@ -276,5 +276,5 @@ it('shows a message in place of the list when it cannot be loaded', function () 
 
     Log::shouldHaveReceived('error')->withArgs(fn (string $message): bool => str_contains($message, 'admin blog post list'));
 
-    Schema::rename('blog_posts_unavailable', 'blog_posts');
+    UnavailableTable::restore();
 });

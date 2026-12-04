@@ -11,8 +11,8 @@ use App\Services\Payment\StripePaymentGateway;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Mail;
-use Illuminate\Support\Facades\Schema;
 use Tests\Support\FakeAudienceTracker;
+use Tests\Support\UnavailableTable;
 
 use function Pest\Laravel\post;
 
@@ -144,9 +144,9 @@ it('refuses to start a renewal when the subscription is up to date', function ()
 it('never leaks an unexpected error: friendly message, no 500', function () {
     $dossier = renewableDossier(now()->year - 1);
 
-    // Panne technique inattendue (comme la QueryException de contrainte vue en prod) : on casse la
-    // table pour provoquer une vraie erreur BDD. Le filet catch(Throwable) doit l'attraper.
-    Schema::drop('payments');
+    // Panne technique inattendue (comme la QueryException de contrainte vue en prod) : la table des
+    // paiements devient indisponible, avec une vraie erreur de base (Tests\Support\UnavailableTable). Le filet catch(Throwable) doit l'attraper.
+    UnavailableTable::make('payments');
 
     post(route('get-started.starter.renew', ['dossier' => 'renewme']))
         ->assertRedirect(route('my-project', ['dossier' => 'renewme']))

@@ -22,11 +22,11 @@ use App\Services\Blog\Generation\Editorial\Steps\AssistedTranslationStep;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Mail;
-use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\Sleep;
 use Livewire\Livewire;
 use Tests\Support\BlogAi;
 use Tests\Support\BlogContent;
+use Tests\Support\UnavailableTable;
 
 use function Pest\Laravel\actingAs;
 
@@ -117,7 +117,7 @@ it('queues the translation of the text in the form as a generation, without savi
         ->and($generation->topic_hint)->toBe('Traduction en anglais de « Ajouter un opérateur économique », depuis le français')
         ->and($generation->payload['translation']['from'])->toBe('fr')
         ->and($generation->payload['translation']['article']['body'])->toContain('[[image:1]]')
-        ->and($generation->payload['translation']['images'][1])->toBe(['imageId' => 41, 'width' => 'medium', 'side' => 'left']);
+        ->and($generation->payload['translation']['images'][1])->toEqual(['imageId' => 41, 'width' => 'medium', 'side' => 'left']);
 });
 
 it('refuses a translation into the same language, from an unknown language, or of an empty text', function (string $from, string $to, string $title) {
@@ -195,8 +195,8 @@ it('lets the form follow a translation, then hands back the texts and the docume
             return $params['locale'] === 'fr'
                 && $params['texts']['title'] === '[FR] Etsy labels'
                 && $params['content']['content'][2]['type'] === 'blogImageText'
-                && $params['content']['content'][2]['attrs'] === ['imageId' => 41, 'width' => 'medium', 'side' => 'left']
-                && $params['content']['content'][2]['content'] === richDocument()['content'][2]['content']
+                && $params['content']['content'][2]['attrs'] == ['imageId' => 41, 'width' => 'medium', 'side' => 'left']
+                && $params['content']['content'][2]['content'] == richDocument()['content'][2]['content']
                 && $params['content']['content'][3]['type'] === 'bulletList';
         })
         ->assertSet('generationId', null);
@@ -214,7 +214,7 @@ it('translates one field alone, sending only that field, and hands it back for t
 
     $generation = BlogGeneration::query()->findOrFail($component->get('generationId'));
     expect($generation->payload['translation']['field'])->toBe('excerpt')
-        ->and($generation->payload['translation']['article'])->toBe(['title' => '', 'excerpt' => 'Short.', 'meta_title' => '', 'meta_description' => '', 'body' => ''])
+        ->and($generation->payload['translation']['article'])->toEqual(['title' => '', 'excerpt' => 'Short.', 'meta_title' => '', 'meta_description' => '', 'body' => ''])
         ->and($generation->payload['translation']['images'])->toBe([])
         ->and($generation->topic_hint)->toBe('Traduction en français du champ « extrait » de « Etsy labels », depuis l\'anglais');
 
@@ -319,13 +319,13 @@ it('stops following a translation after an error, instead of repeating the error
     actingAs(User::factory()->create());
     $component = Livewire::test(PostTranslation::class)
         ->dispatch('request-post-translation', from: 'en', to: 'fr', source: ['title' => 'Etsy labels', 'content' => richDocument()]);
-    Schema::rename('blog_generations', 'blog_generations_unavailable');
+    UnavailableTable::make('blog_generations');
 
     $component->call('check')
         ->assertSet('generationId', null)
         ->assertDispatched('post-translation-failed', locale: 'fr')
         ->assertDispatched('ui-toast', type: 'error');
 
-    Schema::rename('blog_generations_unavailable', 'blog_generations');
+    UnavailableTable::restore();
     expect($component->html())->not->toContain('wire:poll');
 });

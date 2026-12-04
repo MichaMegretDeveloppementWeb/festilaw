@@ -10,9 +10,9 @@ use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
-use Illuminate\Support\Facades\Schema;
 use Livewire\Livewire;
 use Tests\Support\BlogContent;
+use Tests\Support\UnavailableTable;
 
 use function Pest\Laravel\actingAs;
 
@@ -220,12 +220,12 @@ it('shows a load failure instead of the form when the category cannot be read', 
     // Audit du 23/11 : une erreur a l'ouverture donnait une page 500.
     $rules = BlogContent::category('rules');
     Log::spy();
-    Schema::rename('blog_category_translations', 'blog_category_translations_unavailable');
+    UnavailableTable::make('blog_category_translations');
 
     Livewire::test(CategoryForm::class, ['category' => $rules->id])
         ->assertSee('Le chargement de la catégorie a échoué.')
         ->assertDontSeeHtml('id="category-form"');
 
-    Schema::rename('blog_category_translations_unavailable', 'blog_category_translations');
+    UnavailableTable::restore();
     Log::shouldHaveReceived('error')->withArgs(fn (string $message): bool => $message === 'Unexpected error while loading the admin blog category form.');
 });

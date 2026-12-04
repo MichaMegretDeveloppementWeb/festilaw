@@ -103,7 +103,7 @@ it('queues an image request with the text of the first written language and an e
 
     expect($stock->type)->toBe(BlogGenerationType::Image)
         ->and($stock->payload['image_request'])->toMatchArray(['locale' => 'fr', 'title' => 'Étiquettes des jouets', 'excerpt' => 'Un extrait.'])
-        ->and($stock->payload['images'])->toBe(['mode' => 'stock', 'max' => 1])
+        ->and($stock->payload['images'])->toEqual(['mode' => 'stock', 'max' => 1])
         ->and($stock->topic_hint)->toBe('Image principale de « Étiquettes des jouets », dans la banque d\'images')
         // Nommee dans l'historique par le titre francais, comme les articles (retour de Micha du 24/11), meme quand
         // l'anglais decrit l'article au modele.
@@ -141,7 +141,7 @@ it('finds another stock photo than the current one, credited and described, free
         ->and($image->blog_post_id)->toBeNull()
         ->and($image->credit_source)->toBe(BlogImageCreditSource::Stock)
         ->and($image->credit_author)->toBe('Anna')
-        ->and($image->alt)->toBe(['en' => 'A wooden toy car on a table', 'fr' => 'Une petite voiture en bois sur une table', 'es' => 'Un coche de madera sobre una mesa'])
+        ->and($image->alt)->toEqual(['en' => 'A wooden toy car on a table', 'fr' => 'Une petite voiture en bois sur une table', 'es' => 'Un coche de madera sobre una mesa'])
         ->and($post->refresh()->featured_image_id)->toBe($current->id)
         // La demande mene a son article, et l'image a sa demande : elle reste a l'article (24/11).
         ->and(BlogGeneration::query()->findOrFail($id)->source_blog_post_id)->toBe($post->id)

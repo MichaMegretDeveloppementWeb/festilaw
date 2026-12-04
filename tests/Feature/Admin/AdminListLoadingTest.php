@@ -11,8 +11,8 @@ use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
-use Illuminate\Support\Facades\Schema;
 use Livewire\Livewire;
+use Tests\Support\UnavailableTable;
 
 use function Pest\Laravel\actingAs;
 use function Pest\Laravel\get;
@@ -29,7 +29,7 @@ beforeEach(fn () => actingAs(User::factory()->create()));
 
 it('shows a message in place of the dossier list when it cannot be loaded', function () {
     Log::spy();
-    Schema::rename('submissions', 'submissions_unavailable');
+    UnavailableTable::make('submissions');
 
     Livewire::test(SubmissionList::class)
         ->assertOk()
@@ -39,28 +39,28 @@ it('shows a message in place of the dossier list when it cannot be loaded', func
 
     Log::shouldHaveReceived('error')->withArgs(fn (string $message): bool => str_contains($message, 'admin submission list'));
 
-    Schema::rename('submissions_unavailable', 'submissions');
+    UnavailableTable::restore();
 });
 
 it('names the contacts in the message when the contact list cannot be loaded', function () {
     Log::spy();
-    Schema::rename('submissions', 'submissions_unavailable');
+    UnavailableTable::make('submissions');
 
     get(route('admin.contacts.index'))
         ->assertOk()
         ->assertSee('Le chargement des prises de contact a échoué.');
 
-    Schema::rename('submissions_unavailable', 'submissions');
+    UnavailableTable::restore();
 });
 
 it('shows the dossier list again once the reading works', function () {
     Log::spy();
     Submission::factory()->starter()->create(['company_name' => 'Atelier Durand']);
-    Schema::rename('submissions', 'submissions_unavailable');
+    UnavailableTable::make('submissions');
 
     $list = Livewire::test(SubmissionList::class)->assertHasErrors('submissions-load-failed');
 
-    Schema::rename('submissions_unavailable', 'submissions');
+    UnavailableTable::restore();
 
     $list->call('$refresh')
         ->assertHasNoErrors()
@@ -118,7 +118,7 @@ it('filters the quiz answers by outcome and ignores an outcome it does not know'
 
 it('shows a message in place of the quiz answers when they cannot be loaded', function () {
     Log::spy();
-    Schema::rename('quiz_results', 'quiz_results_unavailable');
+    UnavailableTable::make('quiz_results');
 
     Livewire::test(QuizResultList::class)
         ->assertOk()
@@ -128,5 +128,5 @@ it('shows a message in place of the quiz answers when they cannot be loaded', fu
 
     Log::shouldHaveReceived('error')->withArgs(fn (string $message): bool => str_contains($message, 'admin quiz result list'));
 
-    Schema::rename('quiz_results_unavailable', 'quiz_results');
+    UnavailableTable::restore();
 });
