@@ -130,6 +130,12 @@
         padding: 0 22px 0 12px;
     }
 
+    /* Depuis le kit 1.0.0, l'icone du chevron porte sa propre marge (10 px, 24 sous 640 px), qui s'ajouterait
+       au rembourrage ci-dessus et decalerait le chevron vers la gauche. */
+    .ui-sidebar-collapsible > .ui-sidebar-chevron .ui-icon {
+        margin-right: 0;
+    }
+
     .ui-sidebar-collapsible .ui-icon {
         color: inherit;
         opacity: .75;

@@ -1,5 +1,5 @@
 {{-- Politique de confidentialite (FR) · traduction de la version anglaise de reference (qui prevaut en cas de divergence). --}}
-<p class="legal__updated">Dernière mise à jour : 24 novembre 2026</p>
+<p class="legal__updated">Dernière mise à jour : 4 décembre 2026</p>
 
 <h2>1. Responsable du traitement</h2>
 <p>Le responsable du traitement de vos données personnelles est Festilaw B.V., société à responsabilité limitée de droit néerlandais, dont le siège est situé à Nimègue, Spoorstraat 30A, 6511 AN Nijmegen, Pays-Bas, immatriculée auprès de la Chambre de commerce néerlandaise (KvK) sous le numéro 77058720.</p>
@@ -57,7 +57,8 @@
     <li>Un cookie de session, nécessaire au fonctionnement du site et de l'espace client.</li>
     <li>Un cookie de mesure d'audience, nommé fa_vid, qui reconnaît votre navigateur d'une visite à l'autre pour la mesure décrite à la section 2. Il ne contient qu'un identifiant tiré au hasard, ne sert qu'aux statistiques de ce site et n'est transmis à personne. Il dure 13 mois au plus, et une visite suivante ne prolonge pas cette durée.</li>
 </ul>
-<p>Ces usages ne requièrent pas votre consentement. Vous pouvez toutefois refuser la mesure d'audience avec le bouton ci-dessous. Votre navigateur garde alors ce choix dans un cookie pendant 13 mois, et plus aucune de vos visites n'est mesurée.</p>
+<p>Pour qu'aucune visite ne se perde quand la connexion est coupée, votre navigateur garde aussi, dans son stockage local, les données de mesure qui n'ont pas encore pu être envoyées. Elles sont effacées dès leur envoi. Celles qui ont plus d'un jour ne sont jamais envoyées, et elles sont effacées à votre visite suivante sur ce site.</p>
+<p>Ces usages ne requièrent pas votre consentement. Vous pouvez toutefois refuser la mesure d'audience avec le bouton ci-dessous. Votre navigateur garde alors ce choix dans un cookie pendant 13 mois, plus aucune de vos visites n'est mesurée, et les données de mesure qu'il gardait encore sont effacées.</p>
 <x-web.audience-measurement-choice />
 
 <h2>9. Modifications</h2>

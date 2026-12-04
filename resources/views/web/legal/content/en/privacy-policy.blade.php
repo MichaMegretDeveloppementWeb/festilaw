@@ -1,7 +1,7 @@
 {{-- Privacy Policy (EN, version de reference) · texte fourni par Festilaw le 29/09/2026. Corrections : liens
      cliquables, listes (destinataires, durees de conservation) ; reformulations validees par Festilaw le 04/10/2026
      (espace client sans compte, Stripe et Google destinataires, transferts vers les Etats-Unis, champs du formulaire de contact). --}}
-<p class="legal__updated">Last updated: 24 November 2026</p>
+<p class="legal__updated">Last updated: 4 December 2026</p>
 
 <h2>1. Data controller</h2>
 <p>The controller of your personal data is Festilaw B.V., a private limited company incorporated under Dutch law, with its registered office in Nijmegen, Spoorstraat 30A, 6511 AN Nijmegen, the Netherlands, registered with the Netherlands Chamber of Commerce (KvK) under number 77058720.</p>
@@ -59,7 +59,8 @@
     <li>A session cookie, required for the website and the client area to function.</li>
     <li>An audience measurement cookie, named fa_vid, which recognises your browser from one visit to the next for the measurement described in section 2. It only holds a random identifier, is used only for the statistics of this website and is shared with no one. It lasts 13 months at most, and a later visit does not extend it.</li>
 </ul>
-<p>These uses do not require your consent. You can nevertheless refuse the audience measurement with the button below. Your browser then keeps this choice in a cookie for 13 months, and none of your visits is measured any more.</p>
+<p>So that no visit is lost when the connection drops, your browser also keeps, in its local storage, the measurement data that could not be sent yet. They are deleted as soon as they are sent. Those older than one day are never sent, and they are deleted on your next visit to this website.</p>
+<p>These uses do not require your consent. You can nevertheless refuse the audience measurement with the button below. Your browser then keeps this choice in a cookie for 13 months, none of your visits is measured any more, and the measurement data it still kept are deleted.</p>
 <x-web.audience-measurement-choice />
 
 <h2>9. Changes</h2>

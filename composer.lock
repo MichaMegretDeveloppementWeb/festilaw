@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "d1c04d6408644fc53cafb15d29cad39c",
+    "content-hash": "09efd04bd3c6eb48856ec358ce1dfd98",
     "packages": [
         {
             "name": "barryvdh/laravel-dompdf",
@@ -816,16 +816,16 @@
         },
         {
             "name": "falcon/analytics",
-            "version": "dev-main",
+            "version": "v1.0.0",
             "source": {
                 "type": "git",
                 "url": "git@github.com:MichaMegretDeveloppementWeb/falcon-analytics.git",
-                "reference": "599edd095e033e193d5405a485965df31b508537"
+                "reference": "215d1544dff003ffd00f8fdc011799f41e4692d0"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/MichaMegretDeveloppementWeb/falcon-analytics/zipball/599edd095e033e193d5405a485965df31b508537",
-                "reference": "599edd095e033e193d5405a485965df31b508537",
+                "url": "https://api.github.com/repos/MichaMegretDeveloppementWeb/falcon-analytics/zipball/215d1544dff003ffd00f8fdc011799f41e4692d0",
+                "reference": "215d1544dff003ffd00f8fdc011799f41e4692d0",
                 "shasum": ""
             },
             "require": {
@@ -850,7 +850,6 @@
                 "phpstan/phpstan-strict-rules": "^2.0",
                 "phpunit/phpunit": "^12.5.14"
             },
-            "default-branch": true,
             "type": "library",
             "extra": {
                 "laravel": {
@@ -911,23 +910,23 @@
             ],
             "description": "First-party, privacy-aware web analytics for Laravel admin spaces.",
             "support": {
-                "source": "https://github.com/MichaMegretDeveloppementWeb/falcon-analytics/tree/main",
+                "source": "https://github.com/MichaMegretDeveloppementWeb/falcon-analytics/tree/v1.0.0",
                 "issues": "https://github.com/MichaMegretDeveloppementWeb/falcon-analytics/issues"
             },
-            "time": "2026-11-20T19:19:25+00:00"
+            "time": "2026-12-04T14:08:14+00:00"
         },
         {
             "name": "falcon/ui-kit",
-            "version": "dev-main",
+            "version": "v1.0.0",
             "source": {
                 "type": "git",
                 "url": "git@github.com:MichaMegretDeveloppementWeb/falcon-ui-kit.git",
-                "reference": "e89b7b06efd9e4071caeb9ce8775e94f0690520f"
+                "reference": "dd5dba3b4d6870e2f5b37da6bc46fb6317ad7e9a"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/MichaMegretDeveloppementWeb/falcon-ui-kit/zipball/e89b7b06efd9e4071caeb9ce8775e94f0690520f",
-                "reference": "e89b7b06efd9e4071caeb9ce8775e94f0690520f",
+                "url": "https://api.github.com/repos/MichaMegretDeveloppementWeb/falcon-ui-kit/zipball/dd5dba3b4d6870e2f5b37da6bc46fb6317ad7e9a",
+                "reference": "dd5dba3b4d6870e2f5b37da6bc46fb6317ad7e9a",
                 "shasum": ""
             },
             "require": {
@@ -948,7 +947,6 @@
                 "alpinejs": "Required if not using Livewire. Install via npm: npm install alpinejs",
                 "livewire/livewire": "Required for server-side interactions (forms, pagination, search). Alpine.js is provided automatically by Livewire."
             },
-            "default-branch": true,
             "type": "library",
             "extra": {
                 "laravel": {
@@ -1006,10 +1004,10 @@
             ],
             "description": "Infrastructure de rendu et système visuel de la suite Falcon.",
             "support": {
-                "source": "https://github.com/MichaMegretDeveloppementWeb/falcon-ui-kit/tree/main",
+                "source": "https://github.com/MichaMegretDeveloppementWeb/falcon-ui-kit/tree/v1.0.0",
                 "issues": "https://github.com/MichaMegretDeveloppementWeb/falcon-ui-kit/issues"
             },
-            "time": "2026-11-20T16:44:44+00:00"
+            "time": "2026-12-04T14:36:14+00:00"
         },
         {
             "name": "fruitcake/php-cors",
@@ -11261,10 +11259,7 @@
     ],
     "aliases": [],
     "minimum-stability": "stable",
-    "stability-flags": {
-        "falcon/analytics": 20,
-        "falcon/ui-kit": 20
-    },
+    "stability-flags": [],
     "prefer-stable": true,
     "prefer-lowest": false,
     "platform": {

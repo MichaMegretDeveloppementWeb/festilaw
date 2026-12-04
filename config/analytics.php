@@ -77,10 +77,38 @@ return [
 
     /*
     |--------------------------------------------------------------------------
+    | The measure, and the visitor's choice
+    |--------------------------------------------------------------------------
+    |
+    | By default every visitor is measured, with an identifier kept thirteen
+    | months at most, and anyone can refuse: a refusal stops the measure on
+    | that browser for thirteen months, or until the visitor resumes it. Give
+    | them a button in your privacy policy: a form posting to the route
+    | analytics.web.choice, or a call to falconRefuseMeasure(). The consent
+    | asked here is consent to this measure alone, never to a third party's
+    | cookies.
+    |
+    */
+
+    'measure' => [
+        // true keeps a visitor to a session-scoped identifier until they consent
+        // (Analytics::grant(), or falconGrantMeasure()). false measures by default.
+        // Festilaw : mesure sans bandeau, chacun peut refuser (decision de Micha du 24/11/2026).
+        'ask_consent' => false,
+
+        // The cookie a refusal lives in, value "1". The package exempts it from
+        // encryption itself, so a banner may write it too.
+        // Festilaw : le cookie que le site posait lui-meme avant la version 1.0.0 du paquet. Les refus
+        // deja donnes restent valables, et la politique de confidentialite decrit ce cookie (13 mois).
+        'refusal_cookie' => 'festilaw_no_measurement',
+    ],
+
+    /*
+    |--------------------------------------------------------------------------
     | Host identity (zero-code integration)
     |--------------------------------------------------------------------------
     |
-    | The package resolves the subject, exclusions and consent from these
+    | The package resolves the subject and the exclusions from these
     | declarative values, so a host only needs @analyticsCollector and these
     | settings. For advanced logic, register closures on the Analytics manager
     | from a service provider (they take precedence):
@@ -97,9 +125,6 @@ return [
         // Guards whose authenticated user is excluded entirely (internal staff).
         // Festilaw : un compte du back-office connecte n'est jamais compte sur le site public.
         'exclude_guards' => ['web'],
-
-        // Cookie whose value "1" grants the persistent visitor id (null = always session-scoped).
-        'consent_cookie' => null,
 
         // Display metadata per subject guard, resolved at render time only (never
         // stored). For each guard: an optional 'label' shown instead of the guard

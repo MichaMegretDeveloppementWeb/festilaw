@@ -459,10 +459,10 @@ it('counts a payment abandoned at Stripe', function () {
     expect($this->audience->recorded)->toBe(['payment.cancelled']);
 });
 
-it('tells visitors about the audience measurement in the privacy policy, in each language', function (string $path, string $title, string $retention) {
-    get($path)->assertOk()->assertSee($title, false)->assertSee($retention, false);
+it('tells visitors about the audience measurement in the privacy policy, in each language, what the browser keeps included', function (string $path, string $title, string $retention, string $browserStorage) {
+    get($path)->assertOk()->assertSee($title, false)->assertSee($retention, false)->assertSee($browserStorage, false);
 })->with([
-    'english' => ['/privacy-policy', 'Audience measurement.', 'Audience measurement data: 180 days'],
-    'french' => ['/fr/privacy-policy', "Mesure d'audience.", "Données de mesure d'audience : 180 jours"],
-    'spanish' => ['/es/privacy-policy', 'Medición de audiencia.', 'Datos de medición de audiencia: 180 días'],
+    'english' => ['/privacy-policy', 'Audience measurement.', 'Audience measurement data: 180 days', 'your browser also keeps, in its local storage, the measurement data that could not be sent yet'],
+    'french' => ['/fr/privacy-policy', "Mesure d'audience.", "Données de mesure d'audience : 180 jours", "votre navigateur garde aussi, dans son stockage local, les données de mesure qui n'ont pas encore pu être envoyées"],
+    'spanish' => ['/es/privacy-policy', 'Medición de audiencia.', 'Datos de medición de audiencia: 180 días', 'su navegador también conserva, en su almacenamiento local, los datos de medición que aún no se han podido enviar'],
 ]);
