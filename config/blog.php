@@ -115,7 +115,7 @@ return [
 
     /*
      | Generation d'articles par IA. Une generation est une ligne de blog_generations, traitee etape par
-     | etape par un worker que le planificateur relance chaque minute (routes/console.php).
+     | etape par un worker relance chaque minute (sa propre ligne de cron en production, le planificateur en local).
      */
     'ai' => [
 

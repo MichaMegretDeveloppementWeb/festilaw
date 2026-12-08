@@ -14,17 +14,18 @@ use Illuminate\Support\Str;
 use Throwable;
 
 /**
- * Worker des generations d'articles. Relance chaque minute par le planificateur (routes/console.php, en
- * dernier). Il reste a l'ecoute : toutes les deux secondes il demande s'il y a une generation a traiter, et
- * la traite jusqu'au bout quand il y en a une (ProcessNextBlogGenerationAction).
+ * Worker des generations d'articles, relance chaque minute. En production, il a sa propre ligne de cron dans
+ * hPanel. En local, le planificateur le lance (routes/console.php). Il reste a l'ecoute : toutes les deux
+ * secondes il demande s'il y a une generation a traiter, et la traite jusqu'au bout quand il y en a une
+ * (ProcessNextBlogGenerationAction).
  *
- * Relais sans trou : a vide, il s'arrete des qu'un worker plus recent s'est inscrit, ou au bout d'un delai
- * sans releve (cron arrete). Il y a donc toujours un worker a l'ecoute, et jamais deux qui traitent la meme
- * generation (la prise est atomique). Il s'arrete aussi quand le site passe en maintenance.
+ * Relais : a vide, il s'arrete des qu'un worker plus recent s'est inscrit, ou au bout d'un delai sans releve.
+ * Jamais deux ne traitent la meme generation (la prise est atomique). En local, un worker est toujours a
+ * l'ecoute. En production, Hostinger attend la fin d'un worker avant de lancer le suivant, il en part donc un
+ * toutes les deux minutes. Il s'arrete aussi quand le site passe en maintenance.
  *
  * Aucun processus long : passe une minute de vie, il rend la generation en cours entre deux etapes, et le
- * worker suivant la reprend. Si aucune releve n'est la (cron arrete), il la reprend lui-meme, une etape a la
- * fois.
+ * worker suivant la reprend. Si aucune releve n'est la, il la reprend lui-meme, une etape a la fois.
  *
  * Simple declencheur : la file, le verrou et les etapes vivent dans les Actions et les Services.
  */

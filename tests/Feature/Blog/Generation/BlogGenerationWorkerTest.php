@@ -15,9 +15,9 @@ use Tests\Support\FakeGenerationPipeline;
 use Tests\Support\UnavailableTable;
 
 /*
- | Worker des generations : la commande que le planificateur relance chaque minute. Elle reste a l'ecoute
- | (une verification toutes les 2 secondes), traite ce qui arrive, et s'arrete quand un worker plus recent
- | a pris le relais ou qu'aucune releve ne vient. Les attentes sont simulees et font avancer l'horloge du
+ | Worker des generations : la commande relancee chaque minute (sa propre ligne de cron en production, le
+ | planificateur en local). Elle reste a l'ecoute (une verification toutes les 2 secondes), traite ce qui
+ | arrive, et s'arrete quand un worker plus recent a pris le relais ou qu'aucune releve ne vient. Les attentes sont simulees et font avancer l'horloge du
  | test (reglages de config/blog.php : 2 s, releve verifiee toutes les 10 s, 90 s a vide au plus, generation
  | rendue entre deux etapes apres 60 s de vie).
  */

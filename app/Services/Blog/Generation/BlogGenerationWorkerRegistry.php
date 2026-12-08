@@ -9,10 +9,9 @@ use Carbon\CarbonImmutable;
 use Throwable;
 
 /**
- * Le passage de relais entre workers. Le planificateur en lance un chaque minute ; chacun s'inscrit ici en
- * demarrant, et le precedent s'arrete quand il voit qu'il n'est plus le dernier inscrit. Il y a donc
- * toujours un worker a l'ecoute, sans trou entre deux. L'inscription vit dans la table settings (pas dans
- * le cache, que le deploiement vide).
+ * Le passage de relais entre workers. Chacun s'inscrit ici en demarrant, et le precedent s'arrete quand il
+ * voit qu'il n'est plus le dernier inscrit. L'inscription vit dans la table settings (pas dans le cache, que
+ * le deploiement vide).
  */
 final readonly class BlogGenerationWorkerRegistry
 {
