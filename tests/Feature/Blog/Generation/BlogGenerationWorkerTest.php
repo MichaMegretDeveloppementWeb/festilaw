@@ -117,6 +117,23 @@ it('reports a failing pass instead of dying, and says so with its exit code', fu
     UnavailableTable::restore();
 });
 
+it('reports a worker that cannot register at start instead of dying, and takes nothing', function () {
+    // Maintenance de la base chez Hostinger le 07/12 : l'inscription du worker echouait hors de son filet, et
+    // l'erreur sortait de la commande telle quelle.
+    $generation = BlogGeneration::factory()->create();
+    Log::spy();
+    UnavailableTable::make('settings');
+
+    $this->artisan('festilaw:blog-generation-worker')
+        ->expectsOutputToContain('Blog generation worker could not start')
+        ->assertFailed();
+
+    Log::shouldHaveReceived('error')->once()->with('Blog generation worker could not start; the next worker will try again.', Mockery::any());
+    UnavailableTable::restore();
+    expect($generation->refresh()->status)->toBe(BlogGenerationStatus::Queued);
+    Sleep::assertNeverSlept();
+});
+
 it('hands a long generation over to the next worker instead of living on', function () {
     $generation = BlogGeneration::factory()->create();
     $registry = app(BlogGenerationWorkerRegistry::class);

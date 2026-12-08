@@ -43,7 +43,14 @@ final class RunBlogGenerationWorker extends Command
         $idleMaxSeconds = (int) config('blog.ai.worker.idle_max_seconds');
         $handOverAt = CarbonImmutable::now()->addSeconds((int) config('blog.ai.worker.max_lifetime_seconds'));
 
-        $registry->register($workerId);
+        try {
+            $registry->register($workerId);
+        } catch (Throwable $e) {
+            Log::error('Blog generation worker could not start; the next worker will try again.', ['worker' => $workerId, 'exception' => $e]);
+            $this->error('Blog generation worker could not start (see logs).');
+
+            return self::FAILURE;
+        }
 
         $processed = 0;
         $failed = 0;
